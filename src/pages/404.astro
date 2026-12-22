@@ -1,0 +1,13 @@
+---
+import LinkList from '../components/LinkList.astro';
+import Page from '../layouts/Page.astro';
+import { links, profile } from '../config';
+---
+
+<Page
+  title={`Page not found: ${profile.name}`}
+  heading="Nothing here"
+  text="This address doesn't exist, but these do."
+>
+  <LinkList links={links} />
+</Page>

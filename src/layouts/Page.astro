@@ -1,0 +1,61 @@
+---
+import '../styles/tokens.css';
+import '../styles/page.css';
+import Logo from '../logo.svg';
+import { address, footer, profile } from '../config';
+
+interface Props {
+  title: string;
+  heading: string;
+  text: string;
+}
+
+const { title, heading, text } = Astro.props;
+// Files from public/, as full addresses so that they work on any path.
+const file = (name: string) => `${address.replace(/\/$/, '')}/${name}`;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={text} />
+    <link rel="canonical" href={address} />
+    <meta name="color-scheme" content="light" />
+    <meta name="theme-color" content="#ffffff" />
+    <link rel="icon" href={file('favicon.ico')} sizes="48x48" />
+    <link rel="icon" href={file('favicon.svg')} type="image/svg+xml" />
+    <link rel="apple-touch-icon" href={file('apple-touch-icon.png')} />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={profile.name} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={text} />
+    <meta property="og:url" content={address} />
+    <meta property="og:image" content={file('og-image.png')} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={`${profile.name} logo`} />
+    <meta name="twitter:card" content="summary_large_image" />
+  </head>
+  <body>
+    <header class="intro">
+      <canvas aria-hidden="true"></canvas>
+      <div class="words">
+        <Logo class="logo" aria-hidden="true" />
+        <h1>{heading}</h1>
+        <p>{text}</p>
+      </div>
+    </header>
+    <main>
+      <slot />
+    </main>
+    <footer>
+      {footer.map(({ name, url }) => <a href={url}>{name}</a>)}
+    </footer>
+    <script>
+      import '../page';
+    </script>
+  </body>
+</html>

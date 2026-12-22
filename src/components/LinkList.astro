@@ -1,0 +1,27 @@
+---
+import type { Link } from '../config';
+import { icons } from '../icons';
+
+interface Props {
+  links: Link[];
+}
+
+const { links } = Astro.props;
+---
+
+<ul class="links">
+  {
+    links.map(({ name, handle, url, icon }) => {
+      const Icon = icons[icon];
+      return (
+        <li>
+          {/* rel="me" tells other sites that these profiles belong together. */}
+          <a href={url} rel="me">
+            <Icon class="icon" aria-hidden="true" />
+            <span class="name">{name}</span> <span class="handle">{handle}</span>
+          </a>
+        </li>
+      );
+    })
+  }
+</ul>
