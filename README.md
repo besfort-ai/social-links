@@ -8,6 +8,7 @@ Ours is live at [besfort.ai/links](https://besfort.ai/links).
 
 - No cookies, no trackers, nothing loaded from other sites
 - The animation is one small script ([`src/board.ts`](src/board.ts)) without any library
+- Light and dark, following the system, with a switch for visitors who want the other one
 - It stands still for people who prefer less motion, and the page works without JavaScript
 - Built with [Astro](https://astro.build) and TypeScript
 
@@ -16,7 +17,7 @@ Ours is live at [besfort.ai/links](https://besfort.ai/links).
 1. Copy this repo and run `npm install`.
 2. Put your name, address and links in [`src/config.ts`](src/config.ts).
 3. Replace the logo in `src/logo.svg` and the pictures in `public/`.
-4. Change the colours in `src/styles/tokens.css`.
+4. Change the colours in `src/styles/tokens.css`, each for light and dark.
 5. Run `npm run dev` to see it, and `npm run build` to get the finished files in `dist/`.
 
 You can host `dist/` anywhere. If your page has another path than `/links`, change it in `public/_headers` and `wrangler.jsonc` too. The build tells you if you forget.

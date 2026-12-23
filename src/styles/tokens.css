@@ -1,12 +1,20 @@
-/* Colours and type. Light theme only. Lime is for filled shapes, never for text. */
+/* Colours and type. Where the dark theme differs, the first value is light and the second dark.
+   Lime is for filled shapes, on a dark ground also for dots and lines, but never for words.
+   Browsers without light-dark() keep the light theme and show no switch. */
 :root {
+  color-scheme: light;
+  --color-page: #fff;
   --color-ink: #0a0a0a;
   --color-paper: #f2f2ee;
+  --color-raised: #fff;
   --color-line: #dcdcd4;
   --color-mute: #4a4a45;
+  --color-panel: #c6f432;
+  --color-figure: #0a0a0a;
   --color-lime: #c6f432;
   --color-lime-hover: #b5e31f;
-  --color-lime-line: #5f7a00; /* lime dark enough for thin lines and focus rings */
+  --color-on-lime: #0a0a0a;
+  --color-lime-line: #5f7a00;
   --color-amber: #f5a524;
   --color-amber-ink: #8a5200;
   --color-red: #c4281c;
@@ -14,3 +22,20 @@
   --font-display: Sora, Inter, system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, monospace;
 }
+@supports (color: light-dark(#fff, #000)) {
+  :root {
+    color-scheme: light dark; /* follows the system, unless data-theme says otherwise */
+    --color-page: light-dark(#fff, #0a0a0a);
+    --color-ink: light-dark(#0a0a0a, #f2f2ee);
+    --color-paper: light-dark(#f2f2ee, #1a1a18);
+    --color-raised: light-dark(#fff, #2d2d2a); /* the chosen theme in the switch */
+    --color-line: light-dark(#dcdcd4, #353531);
+    --color-mute: light-dark(#4a4a45, #b9b9b0);
+    --color-panel: light-dark(#c6f432, #161615);
+    --color-figure: light-dark(#0a0a0a, #c6f432); /* the dots and the logo on the panel */
+    --color-lime-line: light-dark(#5f7a00, #c6f432); /* for thin lines and focus rings */
+  }
+}
+:root[data-theme="light"] { color-scheme: light; }
+:root[data-theme="dark"] { color-scheme: dark; }
+@media print { :root:root { color-scheme: light; } }
