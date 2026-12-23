@@ -4,13 +4,16 @@
 (() => {
   const KEY = 'theme';
   const root = document.documentElement;
+  let unsaved; // the choice, when the browser keeps nothing for this site
 
   function saved() {
+    if (!CSS.supports('color', 'light-dark(#fff, #000)')) return 'light'; // this browser only gets the light page
+    if (unsaved) return unsaved;
     try {
       const theme = localStorage.getItem(KEY);
       return theme === 'light' || theme === 'dark' ? theme : 'system';
     } catch {
-      return 'system'; // the browser keeps nothing for this site
+      return 'system';
     }
   }
 
@@ -18,8 +21,9 @@
     try {
       if (theme === 'system') localStorage.removeItem(KEY);
       else localStorage.setItem(KEY, theme);
+      unsaved = undefined;
     } catch {
-      // The choice then lasts until the page closes.
+      unsaved = theme; // lasts until the page closes
     }
   }
 
