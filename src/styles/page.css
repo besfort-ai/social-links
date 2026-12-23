@@ -73,6 +73,7 @@ footer a { padding-block: 8px; color: var(--color-mute); text-decoration-color: 
 .theme :checked + span { background: var(--color-raised); color: var(--color-ink); }
 .theme :focus-visible + span { outline: 3px solid var(--color-lime-line); outline-offset: 1px; }
 @media (forced-colors: active) { .theme :checked + span { background: SelectedItem; color: SelectedItemText; forced-color-adjust: none; } }
+@supports not (color: light-dark(#fff, #000)) { fieldset.theme { display: none; } }
 
 /* Pointing at a link pours the lime of the panel into it. */
 .links a::before {
