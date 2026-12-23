@@ -1,7 +1,9 @@
 ---
 import '../styles/tokens.css';
 import '../styles/page.css';
+import Theme from '../components/Theme.astro';
 import Logo from '../logo.svg';
+import theme from '../theme.js?url';
 import { address, footer, profile } from '../config';
 
 interface Props {
@@ -23,8 +25,10 @@ const file = (name: string) => `${address.replace(/\/$/, '')}/${name}`;
     <title>{title}</title>
     <meta name="description" content={text} />
     <link rel="canonical" href={address} />
-    <meta name="color-scheme" content="light" />
-    <meta name="theme-color" content="#ffffff" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" data-theme="light" />
+    <meta name="theme-color" content="#0a0a0a" media="(prefers-color-scheme: dark)" data-theme="dark" />
+    <script is:inline src={theme}></script>
     <link rel="icon" href={file('favicon.ico')} sizes="48x48" />
     <link rel="icon" href={file('favicon.svg')} type="image/svg+xml" />
     <link rel="apple-touch-icon" href={file('apple-touch-icon.png')} />
@@ -52,7 +56,8 @@ const file = (name: string) => `${address.replace(/\/$/, '')}/${name}`;
       <slot />
     </main>
     <footer>
-      {footer.map(({ name, url }) => <a href={url}>{name}</a>)}
+      <div>{footer.map(({ name, url }) => <a href={url}>{name}</a>)}</div>
+      <Theme />
     </footer>
     <script>
       import '../page';

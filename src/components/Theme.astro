@@ -1,0 +1,16 @@
+---
+// The switch for the theme. src/theme.js shows it and remembers the choice.
+const themes = ['System', 'Light', 'Dark'];
+---
+
+<fieldset class="theme" hidden>
+  <legend>Theme</legend>
+  {
+    themes.map((name) => (
+      <label>
+        <input type="radio" name="theme" value={name.toLowerCase()} autocomplete="off" />
+        <span>{name}</span>
+      </label>
+    ))
+  }
+</fieldset>

@@ -95,7 +95,7 @@ export function startBoard(canvas: HTMLCanvasElement, text: HTMLElement, links: 
     canvas.width = Math.round(width * scale);
     canvas.height = Math.round(height * scale);
     pen.setTransform(scale, 0, 0, scale, 0, 0);
-    pen.fillStyle = getComputedStyle(panel).color;
+    pen.fillStyle = getComputedStyle(canvas).color;
     for (let i = 0; i < count; i++) size[i] = target(i);
     draw();
   }
@@ -241,6 +241,14 @@ export function startBoard(canvas: HTMLCanvasElement, text: HTMLElement, links: 
     panel.addEventListener(type, (event) => {
       if (type === 'pointerleave' || event.pointerType !== 'mouse') pointer = undefined;
     });
+
+  // Another theme, other dots.
+  const recolor = () => {
+    pen.fillStyle = getComputedStyle(canvas).color;
+    draw();
+  };
+  new MutationObserver(recolor).observe(document.documentElement, { attributeFilter: ['data-theme'] });
+  matchMedia('(prefers-color-scheme: dark)').addEventListener('change', recolor);
 
   new ResizeObserver(layout).observe(panel);
   layout();
