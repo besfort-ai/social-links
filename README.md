@@ -1,12 +1,17 @@
 # Social links
 
-One page with all your profiles. Ours is [besfort.ai/links](https://besfort.ai/links).
+**One page with all your profiles. Point at a link, and the dots gather into its icon.**
 
-![The page on a desktop screen](.github/preview.png)
+![The pointer moves over the links GitHub, YouTube, Bluesky and Website. Each time the dots on the lime panel form that icon.](.github/preview.gif)
 
-Built with [Astro](https://astro.build) and TypeScript. Point at a link and the dots gather into its icon. The animation is one small script of our own ([`src/board.ts`](src/board.ts)) without any library. It rests when nothing happens, and it stays still for people who prefer less motion. The page also works without JavaScript. No cookies, no trackers, nothing loaded from other sites.
+Ours is live at [besfort.ai/links](https://besfort.ai/links).
 
-## Use it for your own links
+- No cookies, no trackers, nothing loaded from other sites
+- The animation is one small script ([`src/board.ts`](src/board.ts)) without any library
+- It stands still for people who prefer less motion, and the page works without JavaScript
+- Built with [Astro](https://astro.build) and TypeScript
+
+## Make it yours
 
 1. Copy this repo and run `npm install`.
 2. Put your name, address and links in [`src/config.ts`](src/config.ts).
@@ -18,6 +23,6 @@ You can host `dist/` anywhere. If your page has another path than `/links`, chan
 
 An icon is one SVG file in `src/icons/`, 24 by 24 and made of paths only, and one line in `src/icons/index.ts`.
 
-## Licence
+## License
 
 MIT, see [LICENSE](LICENSE). The Sora font is under the SIL Open Font License, see [src/fonts/OFL.txt](src/fonts/OFL.txt). The icons come from [Simple Icons](https://simpleicons.org) (CC0). The Besfort name and logo are not included, see [TRADEMARKS.md](TRADEMARKS.md).
