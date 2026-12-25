@@ -1,9 +1,9 @@
 ---
 import LinkList from '../components/LinkList.astro';
 import Page from '../layouts/Page.astro';
-import { links, profile } from '../config';
+import { address, links, profile } from '../config';
 ---
 
-<Page title={`${profile.name}: all our links`} heading={profile.name} text={profile.tagline}>
+<Page title={`${profile.name}: all our links`} heading={profile.name} text={profile.tagline} url={address}>
   <LinkList links={links} />
 </Page>

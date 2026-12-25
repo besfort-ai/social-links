@@ -17,7 +17,7 @@ Ours is live at [besfort.ai/links](https://besfort.ai/links).
 1. Copy this repo and run `npm install`.
 2. Put your name, address and links in [`src/config.ts`](src/config.ts).
 3. Replace the logo in `src/logo.svg` and the pictures in `public/`.
-4. Change the colours in `src/styles/tokens.css`, each for light and dark.
+4. Change the colors in `src/styles/tokens.css`, each for light and dark.
 5. Run `npm run dev` to see it, and `npm run build` to get the finished files in `dist/`.
 
 You can host `dist/` anywhere. If your page has another path than `/links`, change it in `public/_headers` and `wrangler.jsonc` too. The build tells you if you forget.
