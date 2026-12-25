@@ -10,7 +10,8 @@ const REST_AFTER = 2.6; // seconds until the pattern stands still again
 
 /** Turns an inline 24 x 24 icon into one value per dot. */
 function readShape(icon: SVGSVGElement): Shape {
-  const canvas = new OffscreenCanvas(ICON_CELLS, ICON_CELLS);
+  const canvas = document.createElement('canvas');
+  canvas.width = canvas.height = ICON_CELLS;
   const pen = canvas.getContext('2d')!;
   pen.scale(ICON_CELLS / 24, ICON_CELLS / 24);
   pen.lineWidth = Number(icon.getAttribute('stroke-width') ?? 0);
