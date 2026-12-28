@@ -26,4 +26,4 @@ An icon is one SVG file in `src/icons/`, 24 by 24 and made of paths only, and on
 
 ## License
 
-MIT, see [LICENSE](LICENSE). The Sora font is under the SIL Open Font License, see [src/fonts/OFL.txt](src/fonts/OFL.txt). The icons come from [Simple Icons](https://simpleicons.org) (CC0). The Besfort name and logo are not included, see [TRADEMARKS.md](TRADEMARKS.md).
+MIT, see [LICENSE](LICENSE). The Inter font is under the SIL Open Font License, see [src/fonts/OFL.txt](src/fonts/OFL.txt). The icons come from [Simple Icons](https://simpleicons.org) (CC0). The Besfort name and logo are not included, see [TRADEMARKS.md](TRADEMARKS.md).

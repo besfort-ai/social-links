@@ -19,7 +19,7 @@
   --color-amber-ink: #8a5200;
   --color-red: #c4281c;
   --font-sans: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
-  --font-display: Sora, Inter, system-ui, sans-serif;
+  --font-display: "Inter Display", Inter, system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, monospace;
 }
 @supports (color: light-dark(#fff, #000)) {
