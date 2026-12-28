@@ -9,7 +9,7 @@ interface Props {
 const { links } = Astro.props;
 ---
 
-<ul class="links">
+<ul class="links" role="list">
   {
     links.map(({ name, handle, url, icon }) => {
       const Icon = icons[icon];
