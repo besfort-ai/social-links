@@ -11,7 +11,7 @@ body {
   grid-template-rows: auto 1fr auto;
   background: var(--color-page);
   color: var(--color-ink);
-  font: 17px/1.5 var(--font-sans);
+  font: 1.0625rem/1.5 var(--font-sans);
 }
 
 /* The lime panel is the logo tile, grown to the size of the page. */
@@ -30,11 +30,11 @@ body {
 .words { position: relative; pointer-events: none; }
 .logo { display: block; width: 56px; height: auto; margin-bottom: 20px; overflow: visible; color: var(--color-figure); }
 h1 {
-  font: 600 clamp(44px, 13vw, 60px) / 1 var(--font-display);
+  font: 600 clamp(2.75rem, 13vw, 3.75rem) / 1 var(--font-display);
   letter-spacing: -.045em;
   margin-left: -.06em; /* lines the B up with the logo and the text below */
 }
-.intro p { max-width: 24ch; margin-top: 12px; font-size: 20px; line-height: 1.35; text-wrap: balance; }
+.intro p { max-width: 24ch; margin-top: 12px; font-size: 1.25rem; line-height: 1.35; text-wrap: balance; }
 
 main { padding: 8px 0; isolation: isolate; }
 .links { list-style: none; padding: 0; }
@@ -52,10 +52,10 @@ main { padding: 8px 0; isolation: isolate; }
 }
 .icon { flex: none; width: 24px; height: 24px; }
 .icon:not([fill]) { fill: currentColor; }
-.name { font: 600 18px/1.2 var(--font-sans); letter-spacing: -.01em; }
+.name { font: 600 1.125rem/1.2 var(--font-sans); letter-spacing: -.01em; }
 .handle { margin-left: auto; color: var(--color-mute); overflow-wrap: anywhere; text-align: right; }
 
-footer { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 24px; padding: 4px 12px 8px; font-size: 14px; }
+footer { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 24px; padding: 4px 12px 8px; font-size: 0.875rem; }
 footer div { display: flex; gap: 24px; }
 footer a { padding-block: 8px; color: var(--color-mute); text-decoration-color: var(--color-line); text-decoration-thickness: 1px; text-underline-offset: 4px; }
 
@@ -107,12 +107,12 @@ footer a { padding-block: 8px; color: var(--color-mute); text-decoration-color: 
   }
   .intro { grid-row: 1 / -1; padding: clamp(32px, 4vw, 56px); border-radius: 28px; }
   .logo { width: clamp(72px, 7vw, 104px); margin-bottom: 28px; }
-  h1 { font-size: clamp(56px, 8vw, 120px); }
-  .intro p { margin-top: 20px; font-size: clamp(20px, 1.8vw, 26px); }
+  h1 { font-size: clamp(3.5rem, 8vw, 7.5rem); }
+  .intro p { margin-top: 20px; font-size: clamp(1.25rem, 1.8vw, 1.625rem); }
   main { align-self: center; padding: 24px clamp(0px, 3vw, 48px) 24px 0; }
   .links a { min-height: 72px; padding-inline: 20px; gap: 20px; }
   .icon { width: 26px; height: 26px; }
-  .name { font-size: 20px; }
+  .name { font-size: 1.25rem; }
   footer { padding: 0 20px 8px; }
   main + footer { padding-right: clamp(0px, 3vw, 48px); }
 }
