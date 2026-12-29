@@ -68,14 +68,36 @@ export function startBoard(canvas: HTMLCanvasElement, text: HTMLElement, links: 
     const textRight = words.right - box.left;
     const nameTop = text.querySelector('h1')!.getBoundingClientRect().top - box.top;
 
-    // A big panel has room for the icon above all the text, a small one beside the logo.
+    // The icon is as big as it can be without touching the text or the edges. Above the logo it stands
+    // in the middle. Where it is bigger beside the logo, it moves to the right, but stays above the name.
     const wide = height > 480;
-    cell = wide ? Math.max(9, Math.min(width, height) / 48) : Math.min(5, (nameTop - 16) / ICON_CELLS);
+    const logo = text.querySelector('svg')!.getBoundingClientRect();
+    const logoRight = logo.right - box.left;
+    const gap = wide ? 28 : 16;
+    /** The first column or row of the icon between two edges, near the wanted place. */
+    const fit = (from: number, to: number, wanted: number) => {
+      const first = Math.ceil(from / cell + 0.5);
+      const latest = Math.floor(to / cell - ICON_CELLS + 0.5);
+      return first <= latest ? Math.min(latest, Math.max(first, Math.round(wanted / cell + 0.5))) : undefined;
+    };
+    const place = () => {
+      const iconSize = ICON_CELLS * cell;
+      const middle = (width - iconSize) / 2;
+      const above = fit(gap, textTop - gap, (textTop - iconSize) / 2);
+      const center = fit(gap, width - gap, middle);
+      if (wide && above !== undefined && center !== undefined) return { column: center, row: above };
+      const beside = fit(gap, nameTop - gap / 2, (nameTop - iconSize) / 2);
+      const right = fit(logoRight + gap, width - gap, wide ? middle : width);
+      if (beside !== undefined && right !== undefined) return { column: right, row: beside };
+      return undefined;
+    };
+    cell = wide ? Math.max(9, Math.min(width, height) / 48) : 5;
+    let spot = place();
+    for (; !spot && cell > 3; spot = place()) cell -= 0.1;
+    iconColumn = spot?.column ?? -ICON_CELLS; // no room at all: the dots only rest
+    iconRow = spot?.row ?? -ICON_CELLS;
     columns = Math.ceil(width / cell) + 1;
     rows = Math.ceil(height / cell) + 1;
-    const iconSize = ICON_CELLS * cell;
-    iconColumn = Math.round((wide ? (width - iconSize) / 2 : width - iconSize - 20) / cell);
-    iconRow = Math.round((wide ? Math.max(cell * 2, (textTop - iconSize) / 2) : 18) / cell);
 
     const count = columns * rows;
     quiet = new Float32Array(count);
@@ -174,7 +196,7 @@ export function startBoard(canvas: HTMLCanvasElement, text: HTMLElement, links: 
     pen.beginPath();
     for (let i = 0; i < size.length; i++) {
       const radius = Math.min(1.15, size[i]!) * cell * 0.5;
-      if (radius < 0.3) continue;
+      if (radius < 0.2) continue;
       const px = (i % columns) * cell + x[i]!;
       const py = Math.floor(i / columns) * cell + y[i]!;
       pen.moveTo(px + radius, py);
