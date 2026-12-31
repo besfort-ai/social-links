@@ -2,8 +2,6 @@
 
 **One page with all your profiles. Point at a link, and the dots gather into its icon.**
 
-![The pointer moves over the links GitHub, YouTube, Bluesky and Website. Each time the dots on the lime panel form that icon.](.github/preview.gif)
-
 Ours is live at [besfort.ai/links](https://besfort.ai/links).
 
 - No cookies, no trackers, nothing loaded from other sites

@@ -14,7 +14,7 @@ export const address = 'https://besfort.ai/links';
 
 export const profile = {
   name: 'Besfort',
-  tagline: 'Connect AI assistants to your IT, with you in control.',
+  tagline: 'Let AI work on your IT infrastructure.',
 };
 
 // Shown in this order.
