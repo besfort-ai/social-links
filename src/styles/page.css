@@ -57,6 +57,7 @@ main { padding: 8px 0; isolation: isolate; }
 
 footer { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 24px; padding: 4px 12px 8px; font-size: 0.875rem; }
 footer div { display: flex; gap: 24px; }
+footer .note { flex-basis: 100%; margin: 0; color: var(--color-mute); font-size: 0.75rem; line-height: 1.5; }
 footer a { padding-block: 8px; color: var(--color-mute); text-decoration-color: var(--color-line); text-decoration-thickness: 1px; text-underline-offset: 4px; }
 
 /* The switch for the theme */
